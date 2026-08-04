@@ -12,6 +12,7 @@ import {
   TableOfContents,
 } from "@/components/magazine/ReaderControls";
 import { Clock } from "lucide-react";
+import type { Article } from "@/content/types";
 
 export const Route = createFileRoute("/stacked-care/$slug")({
   loader: ({ params }) => {
@@ -93,7 +94,7 @@ function ArticleReader() {
             <aside className="focus-hide lg:sticky lg:top-28 lg:h-fit">
               <TableOfContents article={article} />
               <div className="mt-6 flex flex-wrap gap-2">
-                {article.tags.map((t) => (
+                {article.tags.map((t: string) => (
                   <span
                     key={t}
                     className="border border-border px-2.5 py-1 font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase"
@@ -117,7 +118,7 @@ function ArticleReader() {
         <section className="focus-hide mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="display border-b border-rule pb-4 text-2xl">Related reading</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {related.map((a) => (
+            {related.map((a: Article) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
