@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as StackedCareIndexRouteImport } from './routes/stacked-care.index'
 import { Route as StackedCareSlugRouteImport } from './routes/stacked-care.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StackedCareIndexRoute = StackedCareIndexRouteImport.update({
@@ -31,30 +37,34 @@ const StackedCareSlugRoute = StackedCareSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/': typeof StackedCareIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care': typeof StackedCareIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/': typeof StackedCareIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/stacked-care/$slug' | '/stacked-care/'
+  fullPaths: '/' | '/auth' | '/stacked-care/$slug' | '/stacked-care/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/stacked-care/$slug' | '/stacked-care'
-  id: '__root__' | '/' | '/stacked-care/$slug' | '/stacked-care/'
+  to: '/' | '/auth' | '/stacked-care/$slug' | '/stacked-care'
+  id: '__root__' | '/' | '/auth' | '/stacked-care/$slug' | '/stacked-care/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   StackedCareSlugRoute: typeof StackedCareSlugRoute
   StackedCareIndexRoute: typeof StackedCareIndexRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stacked-care/': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   StackedCareSlugRoute: StackedCareSlugRoute,
   StackedCareIndexRoute: StackedCareIndexRoute,
 }
