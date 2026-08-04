@@ -10,12 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as StackedCareIndexRouteImport } from './routes/stacked-care.index'
 import { Route as StackedCareSlugRouteImport } from './routes/stacked-care.$slug'
+import { Route as StackedCareAccountRouteImport } from './routes/stacked-care.account'
+import { Route as StackedCareAdminRouteImport } from './routes/stacked-care.admin'
+import { Route as StackedCareSubscribeRouteImport } from './routes/stacked-care.subscribe'
+import { Route as StackedCareVerifyPaymentRouteImport } from './routes/stacked-care.verify-payment'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StackedCareIndexRoute = StackedCareIndexRouteImport.update({
@@ -28,34 +38,100 @@ const StackedCareSlugRoute = StackedCareSlugRouteImport.update({
   path: '/stacked-care/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StackedCareAccountRoute = StackedCareAccountRouteImport.update({
+  id: '/stacked-care/account',
+  path: '/stacked-care/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StackedCareAdminRoute = StackedCareAdminRouteImport.update({
+  id: '/stacked-care/admin',
+  path: '/stacked-care/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StackedCareSubscribeRoute = StackedCareSubscribeRouteImport.update({
+  id: '/stacked-care/subscribe',
+  path: '/stacked-care/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StackedCareVerifyPaymentRoute =
+  StackedCareVerifyPaymentRouteImport.update({
+    id: '/stacked-care/verify-payment',
+    path: '/stacked-care/verify-payment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
+  '/stacked-care/account': typeof StackedCareAccountRoute
+  '/stacked-care/admin': typeof StackedCareAdminRoute
+  '/stacked-care/subscribe': typeof StackedCareSubscribeRoute
+  '/stacked-care/verify-payment': typeof StackedCareVerifyPaymentRoute
   '/stacked-care/': typeof StackedCareIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
+  '/stacked-care/account': typeof StackedCareAccountRoute
+  '/stacked-care/admin': typeof StackedCareAdminRoute
+  '/stacked-care/subscribe': typeof StackedCareSubscribeRoute
+  '/stacked-care/verify-payment': typeof StackedCareVerifyPaymentRoute
   '/stacked-care': typeof StackedCareIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
+  '/stacked-care/account': typeof StackedCareAccountRoute
+  '/stacked-care/admin': typeof StackedCareAdminRoute
+  '/stacked-care/subscribe': typeof StackedCareSubscribeRoute
+  '/stacked-care/verify-payment': typeof StackedCareVerifyPaymentRoute
   '/stacked-care/': typeof StackedCareIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/stacked-care/$slug' | '/stacked-care/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/stacked-care/$slug'
+    | '/stacked-care/account'
+    | '/stacked-care/admin'
+    | '/stacked-care/subscribe'
+    | '/stacked-care/verify-payment'
+    | '/stacked-care/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/stacked-care/$slug' | '/stacked-care'
-  id: '__root__' | '/' | '/stacked-care/$slug' | '/stacked-care/'
+  to:
+    | '/'
+    | '/auth'
+    | '/stacked-care/$slug'
+    | '/stacked-care/account'
+    | '/stacked-care/admin'
+    | '/stacked-care/subscribe'
+    | '/stacked-care/verify-payment'
+    | '/stacked-care'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/stacked-care/$slug'
+    | '/stacked-care/account'
+    | '/stacked-care/admin'
+    | '/stacked-care/subscribe'
+    | '/stacked-care/verify-payment'
+    | '/stacked-care/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   StackedCareSlugRoute: typeof StackedCareSlugRoute
+  StackedCareAccountRoute: typeof StackedCareAccountRoute
+  StackedCareAdminRoute: typeof StackedCareAdminRoute
+  StackedCareSubscribeRoute: typeof StackedCareSubscribeRoute
+  StackedCareVerifyPaymentRoute: typeof StackedCareVerifyPaymentRoute
   StackedCareIndexRoute: typeof StackedCareIndexRoute
 }
 
@@ -66,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stacked-care/': {
@@ -82,12 +165,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StackedCareSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stacked-care/account': {
+      id: '/stacked-care/account'
+      path: '/stacked-care/account'
+      fullPath: '/stacked-care/account'
+      preLoaderRoute: typeof StackedCareAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stacked-care/admin': {
+      id: '/stacked-care/admin'
+      path: '/stacked-care/admin'
+      fullPath: '/stacked-care/admin'
+      preLoaderRoute: typeof StackedCareAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stacked-care/subscribe': {
+      id: '/stacked-care/subscribe'
+      path: '/stacked-care/subscribe'
+      fullPath: '/stacked-care/subscribe'
+      preLoaderRoute: typeof StackedCareSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stacked-care/verify-payment': {
+      id: '/stacked-care/verify-payment'
+      path: '/stacked-care/verify-payment'
+      fullPath: '/stacked-care/verify-payment'
+      preLoaderRoute: typeof StackedCareVerifyPaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   StackedCareSlugRoute: StackedCareSlugRoute,
+  StackedCareAccountRoute: StackedCareAccountRoute,
+  StackedCareAdminRoute: StackedCareAdminRoute,
+  StackedCareSubscribeRoute: StackedCareSubscribeRoute,
+  StackedCareVerifyPaymentRoute: StackedCareVerifyPaymentRoute,
   StackedCareIndexRoute: StackedCareIndexRoute,
 }
 export const routeTree = rootRouteImport
