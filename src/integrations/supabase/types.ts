@@ -14,16 +14,243 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookmarks: {
+        Row: {
+          created_at: string
+          id: string
+          slug: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          slug: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          slug?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      payment_submissions: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          category: Database["public"]["Enums"]["subscriber_category"]
+          created_at: string
+          currency: string
+          edition: string
+          email: string
+          full_name: string
+          id: string
+          institution: string | null
+          mpesa_code: string
+          payment_date: string
+          phone: string
+          provider: string
+          provider_payload: Json | null
+          provider_reference: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["payment_status"]
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          category: Database["public"]["Enums"]["subscriber_category"]
+          created_at?: string
+          currency?: string
+          edition?: string
+          email: string
+          full_name: string
+          id?: string
+          institution?: string | null
+          mpesa_code: string
+          payment_date: string
+          phone: string
+          provider?: string
+          provider_payload?: Json | null
+          provider_reference?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          category?: Database["public"]["Enums"]["subscriber_category"]
+          created_at?: string
+          currency?: string
+          edition?: string
+          email?: string
+          full_name?: string
+          id?: string
+          institution?: string | null
+          mpesa_code?: string
+          payment_date?: string
+          phone?: string
+          provider?: string
+          provider_payload?: Json | null
+          provider_reference?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          category: Database["public"]["Enums"]["subscriber_category"] | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          institution: string | null
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["subscriber_category"] | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id: string
+          institution?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["subscriber_category"] | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          institution?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      reading_progress: {
+        Row: {
+          id: string
+          progress: number
+          slug: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          progress?: number
+          slug: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          progress?: number
+          slug?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          activated_at: string
+          category: Database["public"]["Enums"]["subscriber_category"]
+          created_at: string
+          edition: string
+          expires_at: string | null
+          id: string
+          status: Database["public"]["Enums"]["access_status"]
+          submission_id: string | null
+          user_id: string
+        }
+        Insert: {
+          activated_at?: string
+          category: Database["public"]["Enums"]["subscriber_category"]
+          created_at?: string
+          edition?: string
+          expires_at?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["access_status"]
+          submission_id?: string | null
+          user_id: string
+        }
+        Update: {
+          activated_at?: string
+          category?: Database["public"]["Enums"]["subscriber_category"]
+          created_at?: string
+          edition?: string
+          expires_at?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["access_status"]
+          submission_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "payment_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_edition_access: {
+        Args: { _edition: string; _user_id: string }
+        Returns: boolean
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      access_status: "active" | "revoked"
+      app_role: "admin" | "subscriber"
+      payment_status: "pending" | "approved" | "rejected"
+      subscriber_category: "professional" | "student"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +377,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      access_status: ["active", "revoked"],
+      app_role: ["admin", "subscriber"],
+      payment_status: ["pending", "approved", "rejected"],
+      subscriber_category: ["professional", "student"],
+    },
   },
 } as const
