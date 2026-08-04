@@ -33,9 +33,10 @@ function Callout({
 }: {
   kind: CalloutKind;
   title: string;
-  text?: string;
-  items?: string[];
+  text?: string | undefined;
+  items?: string[] | undefined;
 }) {
+
   const meta = calloutMeta[kind];
   const Icon = meta.icon;
   const accent = meta.tone === "primary" ? "border-l-primary" : "border-l-secondary";
