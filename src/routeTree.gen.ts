@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StackedCareIndexRouteImport } from './routes/stacked-care.index'
+import { Route as StackedCareSlugRouteImport } from './routes/stacked-care.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StackedCareIndexRoute = StackedCareIndexRouteImport.update({
+  id: '/stacked-care/',
+  path: '/stacked-care/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StackedCareSlugRoute = StackedCareSlugRouteImport.update({
+  id: '/stacked-care/$slug',
+  path: '/stacked-care/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/stacked-care/$slug': typeof StackedCareSlugRoute
+  '/stacked-care/': typeof StackedCareIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/stacked-care/$slug': typeof StackedCareSlugRoute
+  '/stacked-care': typeof StackedCareIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/stacked-care/$slug': typeof StackedCareSlugRoute
+  '/stacked-care/': typeof StackedCareIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/stacked-care/$slug' | '/stacked-care/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/stacked-care/$slug' | '/stacked-care'
+  id: '__root__' | '/' | '/stacked-care/$slug' | '/stacked-care/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StackedCareSlugRoute: typeof StackedCareSlugRoute
+  StackedCareIndexRoute: typeof StackedCareIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +68,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stacked-care/': {
+      id: '/stacked-care/'
+      path: '/stacked-care'
+      fullPath: '/stacked-care/'
+      preLoaderRoute: typeof StackedCareIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stacked-care/$slug': {
+      id: '/stacked-care/$slug'
+      path: '/stacked-care/$slug'
+      fullPath: '/stacked-care/$slug'
+      preLoaderRoute: typeof StackedCareSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StackedCareSlugRoute: StackedCareSlugRoute,
+  StackedCareIndexRoute: StackedCareIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
