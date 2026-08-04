@@ -1,26 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-
-const reviewSchema = z.object({
-  submissionId: z.string().uuid(),
-  action: z.enum(["approve", "reject"]),
-  note: z.string().max(500).optional(),
-});
-
-const accessSchema = z.object({
-  userId: z.string().uuid(),
-  edition: z.string().min(1).max(64),
-  status: z.enum(["active", "revoked"]),
-});
-
-async function assertAdmin(context: { supabase: any; userId: string }) {
-  const { data, error } = await context.supabase.rpc("has_role", {
-    _user_id: context.userId,
-    _role: "admin",
-  });
-  if (error || !data) throw new Error("Forbidden");
-}
+import { assertAdmin, reviewSchema, accessSchema } from "@/lib/admin-guard";
 
 /** Every submission, for the MediReach verification desk. */
 export const listSubmissions = createServerFn({ method: "POST" })
@@ -29,10 +9,7 @@ export const listSubmissions = createServerFn({ method: "POST" })
     await assertAdmin(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [subs, accesses] = await Promise.all([
-      supabaseAdmin
-        .from("payment_submissions")
-        .select("*")
-        .order("created_at", { ascending: false }),
+      supabaseAdmin.from("payment_submissions").select("*").order("created_at", { ascending: false }),
       supabaseAdmin.from("subscriptions").select("*"),
     ]);
     if (subs.error) throw new Error(subs.error.message);
