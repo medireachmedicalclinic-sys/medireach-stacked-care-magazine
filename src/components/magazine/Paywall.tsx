@@ -3,7 +3,15 @@ import { Lock } from "lucide-react";
 import { PLANS } from "@/lib/subscription";
 
 /** Shown in place of the remaining article body for non-subscribers. */
-export function Paywall({ slug, signedIn }: { slug: string; signedIn: boolean }) {
+export function Paywall({
+  slug,
+  signedIn,
+  pending = false,
+}: {
+  slug: string;
+  signedIn: boolean;
+  pending?: boolean;
+}) {
   return (
     <section
       aria-label="Premium content"
@@ -17,12 +25,17 @@ export function Paywall({ slug, signedIn }: { slug: string; signedIn: boolean })
         <Lock className="h-3.5 w-3.5" aria-hidden="true" />
         Premium content
       </p>
-      <h2 className="display mt-2 text-2xl">Continue reading with a Stacked Care subscription</h2>
+      <h2 className="display mt-2 text-2xl">
+        {pending
+          ? "Your payment is being verified"
+          : "Continue reading with a Stacked Care subscription"}
+      </h2>
       <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-        You're reading the free preview. The full August 2026 Premium Edition — every section,
-        clinical pearl, research update and opportunity listing — is available to verified
-        subscribers.
+        {pending
+          ? "Thanks — the MediReach team is reviewing your M-Pesa confirmation. Verification is usually completed within a few hours, and the full August 2026 Premium Edition unlocks automatically once approved."
+          : "You're reading the free preview. The full August 2026 Premium Edition — every section, clinical pearl, research update and opportunity listing — is available to verified subscribers."}
       </p>
+
 
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {PLANS.map((p) => (
