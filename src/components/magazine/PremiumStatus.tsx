@@ -73,13 +73,12 @@ export function PremiumStatusBar() {
               >
                 Subscribe
               </Link>
-              {!signedIn ? (
+              {signedIn ? (
                 <Link
-                  to="/auth"
-                  search={{ redirect: "/stacked-care" }}
+                  to="/stacked-care/verify-payment"
                   className="border border-ink px-4 py-2 font-mono text-[0.6875rem] tracking-widest uppercase transition-colors hover:border-primary hover:text-primary-deep"
                 >
-                  Sign in
+                  Verify payment
                 </Link>
               ) : null}
             </div>
