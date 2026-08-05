@@ -116,7 +116,13 @@ function ArticleReader() {
             </aside>
 
             <div className="prose-reader mx-auto max-w-2xl lg:mx-0">
-              <BlockRenderer blocks={article.blocks} />
+              <BlockRenderer blocks={blocks} />
+
+              {gated && !loading ? (
+                <Paywall slug={article.slug} signedIn={signedIn} pending={pending} />
+              ) : null}
+
+
 
               <div className="mt-16 border-t border-rule pt-6">
                 <BackToEdition />
