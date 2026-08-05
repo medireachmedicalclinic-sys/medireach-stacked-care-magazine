@@ -43,6 +43,12 @@ export const Route = createFileRoute("/stacked-care/$slug")({
 
 function ArticleReader() {
   const { article, related } = Route.useLoaderData();
+  const { signedIn, loading, hasAccess, pending } = usePremiumAccess();
+
+  const gated = !isFreeArticle(article.slug) && !hasAccess;
+  const blocks = gated ? article.blocks.slice(0, FREE_PREVIEW_BLOCKS) : article.blocks;
+
+
 
   return (
     <ReaderPrefsProvider>
