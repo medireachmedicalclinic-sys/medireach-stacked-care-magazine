@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { edition } from "@/content/august-2026";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, UserRound } from "lucide-react";
 import { useReaderPrefs } from "./reader-prefs";
+import { usePremiumAccess } from "./PremiumStatus";
 
 export function Masthead({ compact = false }: { compact?: boolean }) {
   const { theme, setTheme } = useReaderPrefs();
+  const { signedIn, hasAccess } = usePremiumAccess();
+
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/92 backdrop-blur-md">
