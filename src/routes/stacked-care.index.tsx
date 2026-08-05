@@ -5,6 +5,7 @@ import { Masthead } from "@/components/magazine/Masthead";
 import { MagazineFooter } from "@/components/magazine/MagazineFooter";
 import { ReaderPrefsProvider } from "@/components/magazine/reader-prefs";
 import { BookOpen, Sparkles } from "lucide-react";
+import { PremiumStatusBar } from "@/components/magazine/PremiumStatus";
 
 export const Route = createFileRoute("/stacked-care/")({
   head: () => ({
@@ -36,6 +37,7 @@ function MagazineLanding() {
   return (
     <ReaderPrefsProvider>
       <Masthead />
+      <PremiumStatusBar />
 
       <main>
         {/* Cover */}
@@ -78,12 +80,12 @@ function MagazineLanding() {
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   Start reading
                 </Link>
-                <a
-                  href="mailto:medireachmedicalclinic@gmail.com?subject=Stacked%20Care%20August%202026%20Premium%20Edition"
+                <Link
+                  to="/stacked-care/subscribe"
                   className="inline-flex items-center gap-2 border border-ink px-6 py-3 font-mono text-xs tracking-widest uppercase transition-colors hover:border-primary hover:text-primary-deep"
                 >
-                  Subscribe · KES 100/mo
-                </a>
+                  Subscribe · from KES 150
+                </Link>
               </div>
             </div>
 
