@@ -130,3 +130,16 @@ export function whatsappVerificationLink(input: {
 
   return `https://wa.me/${MPESA.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+/** Articles readable in full without a subscription. */
+export const FREE_SLUGS: readonly string[] = [
+  "editors-note-beyond-care",
+  "beyond-this-edition",
+];
+
+/** Number of content blocks shown as a free preview on premium articles. */
+export const FREE_PREVIEW_BLOCKS = 4;
+
+export function isFreeArticle(slug: string): boolean {
+  return FREE_SLUGS.includes(slug);
+}

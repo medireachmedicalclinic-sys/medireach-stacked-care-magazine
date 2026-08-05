@@ -13,6 +13,10 @@ import {
 } from "@/components/magazine/ReaderControls";
 import { Clock } from "lucide-react";
 import type { Article } from "@/content/types";
+import { Paywall } from "@/components/magazine/Paywall";
+import { usePremiumAccess } from "@/components/magazine/PremiumStatus";
+import { FREE_PREVIEW_BLOCKS, isFreeArticle } from "@/lib/subscription";
+
 
 export const Route = createFileRoute("/stacked-care/$slug")({
   loader: ({ params }) => {
@@ -43,6 +47,12 @@ export const Route = createFileRoute("/stacked-care/$slug")({
 
 function ArticleReader() {
   const { article, related } = Route.useLoaderData();
+  const { signedIn, loading, hasAccess, pending } = usePremiumAccess();
+
+  const gated = !isFreeArticle(article.slug) && !hasAccess;
+  const blocks = gated ? article.blocks.slice(0, FREE_PREVIEW_BLOCKS) : article.blocks;
+
+
 
   return (
     <ReaderPrefsProvider>
@@ -106,7 +116,13 @@ function ArticleReader() {
             </aside>
 
             <div className="prose-reader mx-auto max-w-2xl lg:mx-0">
-              <BlockRenderer blocks={article.blocks} />
+              <BlockRenderer blocks={blocks} />
+
+              {gated && !loading ? (
+                <Paywall slug={article.slug} signedIn={signedIn} pending={pending} />
+              ) : null}
+
+
 
               <div className="mt-16 border-t border-rule pt-6">
                 <BackToEdition />
