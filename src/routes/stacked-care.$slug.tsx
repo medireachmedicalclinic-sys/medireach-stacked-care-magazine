@@ -13,6 +13,10 @@ import {
 } from "@/components/magazine/ReaderControls";
 import { Clock } from "lucide-react";
 import type { Article } from "@/content/types";
+import { Paywall } from "@/components/magazine/Paywall";
+import { usePremiumAccess } from "@/components/magazine/PremiumStatus";
+import { FREE_PREVIEW_BLOCKS, isFreeArticle } from "@/lib/subscription";
+
 
 export const Route = createFileRoute("/stacked-care/$slug")({
   loader: ({ params }) => {
