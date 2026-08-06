@@ -15,7 +15,8 @@ import {
 } from "@/lib/admin-analytics.functions";
 import { COHORT_LIMIT, inviteLink } from "@/lib/ambassador";
 import { PLANS } from "@/lib/subscription";
-import { ARTICLES } from "@/content/august-2026";
+import { edition } from "@/content/august-2026";
+const ARTICLES = edition.articles;
 
 type Tab = "subscribers" | "ambassadors" | "audience" | "marketing" | "competitors";
 
