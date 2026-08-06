@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AdminMagazineAnalyticsRouteImport } from './routes/admin.magazine-analytics'
+import { Route as AmbassadorDashboardRouteImport } from './routes/ambassador.dashboard'
 import { Route as PartnerAmbassadorRouteImport } from './routes/partner.ambassador'
 import { Route as StackedCareIndexRouteImport } from './routes/stacked-care.index'
 import { Route as StackedCareSlugRouteImport } from './routes/stacked-care.$slug'
@@ -27,6 +29,16 @@ const IndexRoute = IndexRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMagazineAnalyticsRoute = AdminMagazineAnalyticsRouteImport.update({
+  id: '/admin/magazine-analytics',
+  path: '/admin/magazine-analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmbassadorDashboardRoute = AmbassadorDashboardRouteImport.update({
+  id: '/ambassador/dashboard',
+  path: '/ambassador/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerAmbassadorRoute = PartnerAmbassadorRouteImport.update({
@@ -69,6 +81,8 @@ const StackedCareVerifyPaymentRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/admin/magazine-analytics': typeof AdminMagazineAnalyticsRoute
+  '/ambassador/dashboard': typeof AmbassadorDashboardRoute
   '/partner/ambassador': typeof PartnerAmbassadorRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/account': typeof StackedCareAccountRoute
@@ -80,6 +94,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/admin/magazine-analytics': typeof AdminMagazineAnalyticsRoute
+  '/ambassador/dashboard': typeof AmbassadorDashboardRoute
   '/partner/ambassador': typeof PartnerAmbassadorRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/account': typeof StackedCareAccountRoute
@@ -92,6 +108,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/admin/magazine-analytics': typeof AdminMagazineAnalyticsRoute
+  '/ambassador/dashboard': typeof AmbassadorDashboardRoute
   '/partner/ambassador': typeof PartnerAmbassadorRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/account': typeof StackedCareAccountRoute
@@ -105,6 +123,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/admin/magazine-analytics'
+    | '/ambassador/dashboard'
     | '/partner/ambassador'
     | '/stacked-care/$slug'
     | '/stacked-care/account'
@@ -116,6 +136,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/admin/magazine-analytics'
+    | '/ambassador/dashboard'
     | '/partner/ambassador'
     | '/stacked-care/$slug'
     | '/stacked-care/account'
@@ -127,6 +149,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/auth'
+    | '/admin/magazine-analytics'
+    | '/ambassador/dashboard'
     | '/partner/ambassador'
     | '/stacked-care/$slug'
     | '/stacked-care/account'
@@ -139,6 +163,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  AdminMagazineAnalyticsRoute: typeof AdminMagazineAnalyticsRoute
+  AmbassadorDashboardRoute: typeof AmbassadorDashboardRoute
   PartnerAmbassadorRoute: typeof PartnerAmbassadorRoute
   StackedCareSlugRoute: typeof StackedCareSlugRoute
   StackedCareAccountRoute: typeof StackedCareAccountRoute
@@ -162,6 +188,20 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/magazine-analytics': {
+      id: '/admin/magazine-analytics'
+      path: '/admin/magazine-analytics'
+      fullPath: '/admin/magazine-analytics'
+      preLoaderRoute: typeof AdminMagazineAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ambassador/dashboard': {
+      id: '/ambassador/dashboard'
+      path: '/ambassador/dashboard'
+      fullPath: '/ambassador/dashboard'
+      preLoaderRoute: typeof AmbassadorDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partner/ambassador': {
@@ -219,6 +259,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  AdminMagazineAnalyticsRoute: AdminMagazineAnalyticsRoute,
+  AmbassadorDashboardRoute: AmbassadorDashboardRoute,
   PartnerAmbassadorRoute: PartnerAmbassadorRoute,
   StackedCareSlugRoute: StackedCareSlugRoute,
   StackedCareAccountRoute: StackedCareAccountRoute,
