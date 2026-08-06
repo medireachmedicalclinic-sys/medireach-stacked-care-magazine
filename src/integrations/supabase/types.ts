@@ -14,6 +14,129 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          delivered_at: string | null
+          id: string
+          kind: string
+          payload: Json
+          title: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          id?: string
+          kind: string
+          payload?: Json
+          title: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          id?: string
+          kind?: string
+          payload?: Json
+          title?: string
+        }
+        Relationships: []
+      }
+      ambassadors: {
+        Row: {
+          ambassador_code: string
+          approved_at: string | null
+          approved_by: string | null
+          cohort: string
+          commission_rate: number
+          course: string | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          institution: string | null
+          invite_token: string
+          invited_at: string
+          notes: string | null
+          phone: string | null
+          referral_code: string
+          status: Database["public"]["Enums"]["ambassador_status"]
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          ambassador_code: string
+          approved_at?: string | null
+          approved_by?: string | null
+          cohort?: string
+          commission_rate?: number
+          course?: string | null
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          institution?: string | null
+          invite_token?: string
+          invited_at?: string
+          notes?: string | null
+          phone?: string | null
+          referral_code: string
+          status?: Database["public"]["Enums"]["ambassador_status"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          ambassador_code?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          cohort?: string
+          commission_rate?: number
+          course?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          institution?: string | null
+          invite_token?: string
+          invited_at?: string
+          notes?: string | null
+          phone?: string | null
+          referral_code?: string
+          status?: Database["public"]["Enums"]["ambassador_status"]
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      article_views: {
+        Row: {
+          created_at: string
+          edition: string
+          id: string
+          referral_code: string | null
+          slug: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          edition?: string
+          id?: string
+          referral_code?: string | null
+          slug: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          edition?: string
+          id?: string
+          referral_code?: string | null
+          slug?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       bookmarks: {
         Row: {
           created_at: string
@@ -32,6 +155,127 @@ export type Database = {
           id?: string
           slug?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      commissions: {
+        Row: {
+          ambassador_id: string
+          amount: number
+          category: Database["public"]["Enums"]["subscriber_category"]
+          created_at: string
+          currency: string
+          id: string
+          paid_at: string | null
+          paid_reference: string | null
+          period_month: string
+          plan_amount: number
+          referral_id: string
+          status: Database["public"]["Enums"]["commission_status"]
+          subscriber_id: string | null
+          subscription_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          ambassador_id: string
+          amount: number
+          category: Database["public"]["Enums"]["subscriber_category"]
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          paid_reference?: string | null
+          period_month?: string
+          plan_amount: number
+          referral_id: string
+          status?: Database["public"]["Enums"]["commission_status"]
+          subscriber_id?: string | null
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ambassador_id?: string
+          amount?: number
+          category?: Database["public"]["Enums"]["subscriber_category"]
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          paid_reference?: string | null
+          period_month?: string
+          plan_amount?: number
+          referral_id?: string
+          status?: Database["public"]["Enums"]["commission_status"]
+          subscriber_id?: string | null
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commissions_ambassador_id_fkey"
+            columns: ["ambassador_id"]
+            isOneToOne: false
+            referencedRelation: "ambassadors"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commissions_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "referrals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commissions_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      competitor_research: {
+        Row: {
+          audience_strategy: string | null
+          content_categories: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          name: string
+          opportunity: string | null
+          pricing_model: string | null
+          region: string | null
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          audience_strategy?: string | null
+          content_categories?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          name: string
+          opportunity?: string | null
+          pricing_model?: string | null
+          region?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          audience_strategy?: string | null
+          content_categories?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          name?: string
+          opportunity?: string | null
+          pricing_model?: string | null
+          region?: string | null
+          updated_at?: string
+          website?: string | null
         }
         Relationships: []
       }
@@ -164,6 +408,73 @@ export type Database = {
         }
         Relationships: []
       }
+      referral_clicks: {
+        Row: {
+          ambassador_id: string
+          created_at: string
+          id: string
+          landing_path: string | null
+          referral_code: string
+          source: string | null
+        }
+        Insert: {
+          ambassador_id: string
+          created_at?: string
+          id?: string
+          landing_path?: string | null
+          referral_code: string
+          source?: string | null
+        }
+        Update: {
+          ambassador_id?: string
+          created_at?: string
+          id?: string
+          landing_path?: string | null
+          referral_code?: string
+          source?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_clicks_ambassador_id_fkey"
+            columns: ["ambassador_id"]
+            isOneToOne: false
+            referencedRelation: "ambassadors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      referrals: {
+        Row: {
+          ambassador_id: string
+          created_at: string
+          id: string
+          referral_code: string
+          user_id: string
+        }
+        Insert: {
+          ambassador_id: string
+          created_at?: string
+          id?: string
+          referral_code: string
+          user_id: string
+        }
+        Update: {
+          ambassador_id?: string
+          created_at?: string
+          id?: string
+          referral_code?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referrals_ambassador_id_fkey"
+            columns: ["ambassador_id"]
+            isOneToOne: false
+            referencedRelation: "ambassadors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           activated_at: string
@@ -238,7 +549,9 @@ export type Database = {
     }
     Enums: {
       access_status: "active" | "revoked"
-      app_role: "admin" | "subscriber"
+      ambassador_status: "invited" | "active" | "suspended"
+      app_role: "admin" | "subscriber" | "ambassador"
+      commission_status: "pending" | "approved" | "paid"
       payment_status: "pending" | "approved" | "rejected"
       subscriber_category: "professional" | "student"
     }
@@ -369,7 +682,9 @@ export const Constants = {
   public: {
     Enums: {
       access_status: ["active", "revoked"],
-      app_role: ["admin", "subscriber"],
+      ambassador_status: ["invited", "active", "suspended"],
+      app_role: ["admin", "subscriber", "ambassador"],
+      commission_status: ["pending", "approved", "paid"],
       payment_status: ["pending", "approved", "rejected"],
       subscriber_category: ["professional", "student"],
     },
