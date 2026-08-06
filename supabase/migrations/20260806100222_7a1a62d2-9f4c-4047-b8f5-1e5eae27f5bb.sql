@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.create_referral_commission() FROM PUBLIC, anon, authenticated;
