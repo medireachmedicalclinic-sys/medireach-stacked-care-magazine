@@ -157,13 +157,11 @@ export const attachReferral = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: amb } = await supabaseAdmin
       .from("ambassadors")
-      .select("id, status")
+      .select("id, status, user_id")
       .eq("referral_code", data.code)
       .maybeSingle();
     if (!amb || amb.status === "suspended") return { ok: false };
-    if (amb.id && (await supabaseAdmin.from("ambassadors").select("user_id").eq("id", amb.id).maybeSingle()).data?.user_id === context.userId) {
-      return { ok: false };
-    }
+    if (amb.user_id === context.userId) return { ok: false };
     const { error } = await supabaseAdmin
       .from("referrals")
       .upsert(
@@ -184,7 +182,7 @@ export const logAdminNotification = createServerFn({ method: "POST" })
       kind: data.kind,
       title: data.title,
       body: data.body ?? null,
-      payload: data.payload ?? {},
+      payload: (data.payload ?? {}) as never,
     });
     return { ok: true };
   });
