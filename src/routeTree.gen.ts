@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as PartnerAmbassadorRouteImport } from './routes/partner.ambassador'
 import { Route as StackedCareIndexRouteImport } from './routes/stacked-care.index'
 import { Route as StackedCareSlugRouteImport } from './routes/stacked-care.$slug'
 import { Route as StackedCareAccountRouteImport } from './routes/stacked-care.account'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerAmbassadorRoute = PartnerAmbassadorRouteImport.update({
+  id: '/partner/ambassador',
+  path: '/partner/ambassador',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StackedCareIndexRoute = StackedCareIndexRouteImport.update({
@@ -63,6 +69,7 @@ const StackedCareVerifyPaymentRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/partner/ambassador': typeof PartnerAmbassadorRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/account': typeof StackedCareAccountRoute
   '/stacked-care/admin': typeof StackedCareAdminRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/partner/ambassador': typeof PartnerAmbassadorRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/account': typeof StackedCareAccountRoute
   '/stacked-care/admin': typeof StackedCareAdminRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/partner/ambassador': typeof PartnerAmbassadorRoute
   '/stacked-care/$slug': typeof StackedCareSlugRoute
   '/stacked-care/account': typeof StackedCareAccountRoute
   '/stacked-care/admin': typeof StackedCareAdminRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/partner/ambassador'
     | '/stacked-care/$slug'
     | '/stacked-care/account'
     | '/stacked-care/admin'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/partner/ambassador'
     | '/stacked-care/$slug'
     | '/stacked-care/account'
     | '/stacked-care/admin'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/auth'
+    | '/partner/ambassador'
     | '/stacked-care/$slug'
     | '/stacked-care/account'
     | '/stacked-care/admin'
@@ -127,6 +139,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  PartnerAmbassadorRoute: typeof PartnerAmbassadorRoute
   StackedCareSlugRoute: typeof StackedCareSlugRoute
   StackedCareAccountRoute: typeof StackedCareAccountRoute
   StackedCareAdminRoute: typeof StackedCareAdminRoute
@@ -149,6 +162,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner/ambassador': {
+      id: '/partner/ambassador'
+      path: '/partner/ambassador'
+      fullPath: '/partner/ambassador'
+      preLoaderRoute: typeof PartnerAmbassadorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stacked-care/': {
@@ -199,6 +219,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  PartnerAmbassadorRoute: PartnerAmbassadorRoute,
   StackedCareSlugRoute: StackedCareSlugRoute,
   StackedCareAccountRoute: StackedCareAccountRoute,
   StackedCareAdminRoute: StackedCareAdminRoute,
