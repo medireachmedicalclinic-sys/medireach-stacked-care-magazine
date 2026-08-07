@@ -453,7 +453,11 @@ function AmbassadorsTab({
     refs: number;
     clicks: number;
     earned: number;
+    revenue: number;
+    pendingOwed: number;
+    paidSubs: number;
     conv: number;
+
   })[];
   owed: number;
   paid: number;
