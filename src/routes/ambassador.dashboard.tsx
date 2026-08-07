@@ -91,13 +91,24 @@ function Portal({ data }: { data: PortalData }) {
   const wallet = useMemo(() => {
     const sum = (s: string) =>
       commissions.filter((c) => c.status === s).reduce((t, c) => t + Number(c.amount), 0);
+    const paid = sum("paid");
+    const total = commissions.reduce((t, c) => t + Number(c.amount), 0);
     return {
-      total: commissions.reduce((t, c) => t + Number(c.amount), 0),
+      total,
       pending: sum("pending"),
       approved: sum("approved"),
-      paid: sum("paid"),
+      paid,
+      // everything not yet paid out
+      pendingAll: total - paid,
     };
   }, [commissions]);
+
+  /** Subscription revenue the ambassador generated for the magazine. */
+  const revenue = useMemo(
+    () => commissions.reduce((t, c) => t + Number(c.plan_amount), 0),
+    [commissions],
+  );
+
 
   const monthly = useMemo(() => {
     const map = new Map<string, { referrals: number; earnings: number }>();
