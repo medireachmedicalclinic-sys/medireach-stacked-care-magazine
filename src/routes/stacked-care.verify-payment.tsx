@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { attachReferral } from "@/lib/ambassador.functions";
+import { storedReferralCode } from "@/components/magazine/ReferralCapture";
 import { useSession, useProfile } from "@/hooks/use-auth";
 import { Masthead } from "@/components/magazine/Masthead";
 import { MagazineFooter } from "@/components/magazine/MagazineFooter";
@@ -59,6 +62,7 @@ function VerifyPaymentPage() {
   const search = useSearch({ from: "/stacked-care/verify-payment" });
   const { user } = useSession();
   const { data: profile } = useProfile(user?.id);
+  const linkReferral = useServerFn(attachReferral);
 
   const [form, setForm] = useState({
     full_name: "",
@@ -103,6 +107,12 @@ function VerifyPaymentPage() {
     }
     setBusy(true);
     try {
+      // Attach the ambassador referral captured from ?ref= before the payment is recorded,
+      // so the commission trigger can find it once access is approved.
+      const referral = storedReferralCode();
+      if (referral) {
+        await linkReferral({ data: { code: referral } }).catch(() => undefined);
+      }
       const { error } = await supabase.from("payment_submissions").insert({
         user_id: user.id,
         full_name: parsed.data.full_name,
