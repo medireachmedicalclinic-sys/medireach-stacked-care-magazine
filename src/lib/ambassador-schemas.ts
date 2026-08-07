@@ -19,7 +19,13 @@ export const trackViewSchema = z.object({
   slug: z.string().trim().min(1).max(120),
   edition: z.string().trim().min(1).max(64).optional(),
   code: referralCodeSchema.optional(),
+  title: z.string().trim().max(200).optional(),
+  section: z.string().trim().max(80).optional(),
+  session: z.string().trim().min(8).max(64).optional(),
+  subscriber: z.boolean().optional(),
+  userId: z.string().uuid().optional(),
 });
+
 
 export const inviteTokenSchema = z.object({
   token: z.string().trim().min(16).max(128),
