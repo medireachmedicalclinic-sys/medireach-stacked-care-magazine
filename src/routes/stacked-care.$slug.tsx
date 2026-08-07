@@ -16,6 +16,8 @@ import type { Article } from "@/content/types";
 import { Paywall } from "@/components/magazine/Paywall";
 import { usePremiumAccess } from "@/components/magazine/PremiumStatus";
 import { FREE_PREVIEW_BLOCKS, isFreeArticle } from "@/lib/subscription";
+import { ArticleViewTracker } from "@/components/magazine/ArticleViewTracker";
+import { useSession } from "@/hooks/use-auth";
 
 
 export const Route = createFileRoute("/stacked-care/$slug")({
@@ -48,6 +50,7 @@ export const Route = createFileRoute("/stacked-care/$slug")({
 function ArticleReader() {
   const { article, related } = Route.useLoaderData();
   const { signedIn, loading, hasAccess, pending } = usePremiumAccess();
+  const { user } = useSession();
 
   const gated = !isFreeArticle(article.slug) && !hasAccess;
   const blocks = gated ? article.blocks.slice(0, FREE_PREVIEW_BLOCKS) : article.blocks;
@@ -56,6 +59,13 @@ function ArticleReader() {
 
   return (
     <ReaderPrefsProvider>
+      <ArticleViewTracker
+        slug={article.slug}
+        title={article.title}
+        section={article.section}
+        subscriber={hasAccess}
+        userId={user?.id}
+      />
       <ReadingProgress />
       <Masthead compact />
 
