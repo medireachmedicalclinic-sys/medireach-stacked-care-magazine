@@ -256,18 +256,21 @@ function Portal({ data }: { data: PortalData }) {
               <Stat label="Approved" value={`KES ${wallet.approved.toLocaleString()}`} />
               <Stat label="Paid" value={`KES ${wallet.paid.toLocaleString()}`} />
             </div>
-            <h2 className="display mt-10 text-2xl">Payment history</h2>
+            <h2 className="display mt-10 text-2xl">Recent transactions</h2>
             <Table
-              head={["Month", "Plan", "Amount", "Status", "Reference"]}
+              head={["Payment date", "Plan", "Paid", "Rate", "Commission", "Status", "Reference"]}
               rows={commissions.map((c) => [
-                String(c.period_month).slice(0, 7),
+                String(c.payment_date ?? c.created_at).slice(0, 10),
                 c.category === "professional" ? "Professional" : "Student",
+                `KES ${Number(c.plan_amount).toLocaleString()}`,
+                `${Math.round(Number(c.commission_rate ?? 0.3) * 100)}%`,
                 `KES ${Number(c.amount).toLocaleString()}`,
                 c.status,
-                c.paid_reference ?? "—",
+                c.paid_reference ?? c.payment_reference ?? "—",
               ])}
               empty="No commissions yet."
             />
+
           </section>
         ) : null}
 
