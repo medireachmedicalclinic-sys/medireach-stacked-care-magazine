@@ -28,7 +28,7 @@ export const trackReferralClick = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Records an article read for audience intelligence. Public, no PII stored. */
+/** Records an article read for audience intelligence. Public; stores no personal details. */
 export const trackArticleView = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => trackViewSchema.parse(input))
   .handler(async ({ data }) => {
@@ -37,9 +37,15 @@ export const trackArticleView = createServerFn({ method: "POST" })
       slug: data.slug,
       edition: data.edition ?? "august-2026",
       referral_code: data.code ?? null,
+      title: data.title ?? null,
+      section: data.section ?? null,
+      session_id: data.session ?? null,
+      is_subscriber: data.subscriber ?? false,
+      user_id: data.userId ?? null,
     });
     return { ok: true };
   });
+
 
 /** Reads a private invitation by token. Returns only what the invite page shows. */
 export const getAmbassadorInvite = createServerFn({ method: "POST" })

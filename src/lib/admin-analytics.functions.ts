@@ -25,7 +25,10 @@ export const getMagazineIntelligence = createServerFn({ method: "POST" })
         supabaseAdmin.from("referrals").select("id, ambassador_id, user_id, created_at"),
         supabaseAdmin.from("referral_clicks").select("ambassador_id, referral_code, created_at, source"),
         supabaseAdmin.from("commissions").select("*").order("created_at", { ascending: false }),
-        supabaseAdmin.from("article_views").select("slug, created_at, referral_code"),
+        supabaseAdmin
+          .from("article_views")
+          .select("slug, title, section, created_at, referral_code, is_subscriber"),
+
         supabaseAdmin.from("competitor_research").select("*").order("created_at", { ascending: false }),
         supabaseAdmin.from("admin_notifications").select("*").order("created_at", { ascending: false }).limit(40),
         supabaseAdmin.from("reading_progress").select("slug, progress"),

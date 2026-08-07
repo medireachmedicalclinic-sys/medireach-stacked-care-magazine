@@ -115,24 +115,36 @@ export type Database = {
           created_at: string
           edition: string
           id: string
+          is_subscriber: boolean
           referral_code: string | null
+          section: string | null
+          session_id: string | null
           slug: string
+          title: string | null
           user_id: string | null
         }
         Insert: {
           created_at?: string
           edition?: string
           id?: string
+          is_subscriber?: boolean
           referral_code?: string | null
+          section?: string | null
+          session_id?: string | null
           slug: string
+          title?: string | null
           user_id?: string | null
         }
         Update: {
           created_at?: string
           edition?: string
           id?: string
+          is_subscriber?: boolean
           referral_code?: string | null
+          section?: string | null
+          session_id?: string | null
           slug?: string
+          title?: string | null
           user_id?: string | null
         }
         Relationships: []
@@ -163,13 +175,17 @@ export type Database = {
           ambassador_id: string
           amount: number
           category: Database["public"]["Enums"]["subscriber_category"]
+          commission_rate: number
           created_at: string
           currency: string
           id: string
           paid_at: string | null
           paid_reference: string | null
+          payment_date: string | null
+          payment_reference: string | null
           period_month: string
           plan_amount: number
+          referral_code: string | null
           referral_id: string
           status: Database["public"]["Enums"]["commission_status"]
           subscriber_id: string | null
@@ -180,13 +196,17 @@ export type Database = {
           ambassador_id: string
           amount: number
           category: Database["public"]["Enums"]["subscriber_category"]
+          commission_rate?: number
           created_at?: string
           currency?: string
           id?: string
           paid_at?: string | null
           paid_reference?: string | null
+          payment_date?: string | null
+          payment_reference?: string | null
           period_month?: string
           plan_amount: number
+          referral_code?: string | null
           referral_id: string
           status?: Database["public"]["Enums"]["commission_status"]
           subscriber_id?: string | null
@@ -197,13 +217,17 @@ export type Database = {
           ambassador_id?: string
           amount?: number
           category?: Database["public"]["Enums"]["subscriber_category"]
+          commission_rate?: number
           created_at?: string
           currency?: string
           id?: string
           paid_at?: string | null
           paid_reference?: string | null
+          payment_date?: string | null
+          payment_reference?: string | null
           period_month?: string
           plan_amount?: number
+          referral_code?: string | null
           referral_id?: string
           status?: Database["public"]["Enums"]["commission_status"]
           subscriber_id?: string | null

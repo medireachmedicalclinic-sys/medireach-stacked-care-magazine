@@ -106,7 +106,21 @@ function Dashboard({ data }: { data: Intel }) {
         const earned = commissions
           .filter((c) => c.ambassador_id === a.id)
           .reduce((t, c) => t + Number(c.amount), 0);
-        return { ...a, refs, clicks, earned, conv: clicks ? (refs / clicks) * 100 : 0 };
+        const mine = commissions.filter((c) => c.ambassador_id === a.id);
+        const revenue = mine.reduce((t, c) => t + Number(c.plan_amount), 0);
+        const pendingOwed = mine
+          .filter((c) => c.status !== "paid")
+          .reduce((t, c) => t + Number(c.amount), 0);
+        return {
+          ...a,
+          refs,
+          clicks,
+          earned,
+          revenue,
+          pendingOwed,
+          paidSubs: mine.length,
+          conv: clicks ? (refs / clicks) * 100 : 0,
+        };
       })
       .sort((x, y) => y.refs - x.refs || y.clicks - x.clicks);
   }, [data.ambassadors, data.referrals, data.clicks, commissions]);
@@ -143,6 +157,57 @@ function Dashboard({ data }: { data: Intel }) {
 
   const referredSubscribers = data.referrals.length;
   const totalClicks = data.clicks.length;
+
+  /** Confirmed magazine revenue, from approved payment submissions only. */
+  const approvedPayments = data.submissions.filter((s) => s.status === "approved");
+  const revenueTotal = approvedPayments.reduce((t, s) => t + Number(s.amount), 0);
+  const revenueStudent = approvedPayments
+    .filter((s) => s.category === "student")
+    .reduce((t, s) => t + Number(s.amount), 0);
+  const revenuePro = approvedPayments
+    .filter((s) => s.category === "professional")
+    .reduce((t, s) => t + Number(s.amount), 0);
+  const revenueReferred = commissions.reduce((t, c) => t + Number(c.plan_amount), 0);
+  const revenueDirect = Math.max(revenueTotal - revenueReferred, 0);
+  const referredSubscriptions = commissions.length;
+
+  const bySection = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const v of data.views) {
+      const key =
+        (v.section ?? ARTICLES.find((a) => a.slug === v.slug)?.section ?? "Unknown").trim() ||
+        "Unknown";
+      map.set(key, (map.get(key) ?? 0) + 1);
+    }
+    return [...map.entries()].sort((a, b) => b[1] - a[1]);
+  }, [data.views]);
+
+  const byDate = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const v of data.views) {
+      const key = String(v.created_at).slice(0, 10);
+      map.set(key, (map.get(key) ?? 0) + 1);
+    }
+    return [...map.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 21);
+  }, [data.views]);
+
+  const subscriberReads = data.views.filter((v) => v.is_subscriber).length;
+  const nonSubscriberReads = data.views.length - subscriberReads;
+  const referralReads = data.views.filter((v) => !!v.referral_code).length;
+
+  const topContent = useMemo(() => {
+    const map = new Map<string, { title: string; total: number; subs: number; ref: number }>();
+    for (const v of data.views) {
+      const article = ARTICLES.find((a) => a.slug === v.slug);
+      const entry =
+        map.get(v.slug) ?? { title: v.title ?? article?.title ?? v.slug, total: 0, subs: 0, ref: 0 };
+      entry.total += 1;
+      if (v.is_subscriber) entry.subs += 1;
+      if (v.referral_code) entry.ref += 1;
+      map.set(v.slug, entry);
+    }
+    return [...map.values()].sort((a, b) => b.total - a.total).slice(0, 12);
+  }, [data.views]);
 
   return (
     <div className="min-h-screen bg-paper-deep">
@@ -203,6 +268,15 @@ function Dashboard({ data }: { data: Intel }) {
               <Stat label="Churn rate" value={`${churn.toFixed(1)}%`} />
               <Stat label="Expired / revoked" value={expired.length} />
             </div>
+            <h2 className="display mt-10 text-2xl">Revenue</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <Stat label="Total magazine revenue" value={`KES ${revenueTotal.toLocaleString()}`} />
+              <Stat label="Student revenue" value={`KES ${revenueStudent.toLocaleString()}`} />
+              <Stat label="Professional revenue" value={`KES ${revenuePro.toLocaleString()}`} />
+              <Stat label="Referred revenue" value={`KES ${revenueReferred.toLocaleString()}`} />
+              <Stat label="Non-referred revenue" value={`KES ${revenueDirect.toLocaleString()}`} />
+            </div>
+
             <h2 className="display mt-10 text-2xl">Payment submissions</h2>
             <Table
               head={["Date", "Category", "Amount", "Status"]}
@@ -261,6 +335,43 @@ function Dashboard({ data }: { data: Intel }) {
                 />
               </div>
             </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <Stat label="Subscriber reads" value={subscriberReads} />
+              <Stat label="Non-subscriber reads" value={nonSubscriberReads} />
+              <Stat label="Referral-driven reads" value={referralReads} />
+            </div>
+
+            <h2 className="display mt-10 text-2xl">Top-performing content</h2>
+            <Table
+              head={["Article", "Reads", "Subscriber reads", "Referral reads"]}
+              rows={topContent.map((c) => [
+                c.title,
+                String(c.total),
+                String(c.subs),
+                String(c.ref),
+              ])}
+              empty="No reads tracked yet."
+            />
+
+            <div className="mt-10 grid gap-10 lg:grid-cols-2">
+              <div>
+                <h2 className="display text-2xl">Reads by section</h2>
+                <Table
+                  head={["Section", "Reads"]}
+                  rows={bySection.map(([s2, n]) => [s2, String(n)])}
+                  empty="No reads tracked yet."
+                />
+              </div>
+              <div>
+                <h2 className="display text-2xl">Reads by date</h2>
+                <Table
+                  head={["Date", "Reads"]}
+                  rows={byDate.map(([d, n]) => [d, String(n)])}
+                  empty="No reads tracked yet."
+                />
+              </div>
+            </div>
+
             <h2 className="display mt-10 text-2xl">Deepest reading progress</h2>
             <Table
               head={["Article", "Average completion"]}
@@ -278,6 +389,11 @@ function Dashboard({ data }: { data: Intel }) {
               <Stat
                 label="Referral conversion"
                 value={`${totalClicks ? ((referredSubscribers / totalClicks) * 100).toFixed(1) : "0.0"}%`}
+              />
+              <Stat label="Referred subscriptions paid" value={referredSubscriptions} />
+              <Stat
+                label="Revenue via referrals"
+                value={`KES ${revenueReferred.toLocaleString()}`}
               />
               <Stat
                 label="Referral share of subscribers"
@@ -337,7 +453,11 @@ function AmbassadorsTab({
     refs: number;
     clicks: number;
     earned: number;
+    revenue: number;
+    pendingOwed: number;
+    paidSubs: number;
     conv: number;
+
   })[];
   owed: number;
   paid: number;
@@ -476,7 +596,19 @@ function AmbassadorsTab({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-rule">
-              {["Ambassador", "Code", "Clicks", "Subscribers", "Conv.", "Earned", "Status", ""].map(
+              {[
+                "Ambassador",
+                "Code",
+                "Clicks",
+                "Subscribers",
+                "Conv.",
+                "Paid subs",
+                "Revenue",
+                "Earned",
+                "Pending",
+                "Status",
+                "",
+              ].map(
                 (h) => (
                   <th key={h} className="kicker px-4 py-3 text-left">
                     {h}
@@ -498,7 +630,10 @@ function AmbassadorsTab({
                 <td className="px-4 py-3">{a.clicks}</td>
                 <td className="px-4 py-3">{a.refs}</td>
                 <td className="px-4 py-3">{a.conv.toFixed(1)}%</td>
+                <td className="px-4 py-3">{a.paidSubs}</td>
+                <td className="px-4 py-3">KES {a.revenue.toLocaleString()}</td>
                 <td className="px-4 py-3">KES {a.earned.toLocaleString()}</td>
+                <td className="px-4 py-3">KES {a.pendingOwed.toLocaleString()}</td>
                 <td className="px-4 py-3">{a.status}</td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-2">
