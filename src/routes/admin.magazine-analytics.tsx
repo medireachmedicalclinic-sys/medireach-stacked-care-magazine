@@ -106,7 +106,21 @@ function Dashboard({ data }: { data: Intel }) {
         const earned = commissions
           .filter((c) => c.ambassador_id === a.id)
           .reduce((t, c) => t + Number(c.amount), 0);
-        return { ...a, refs, clicks, earned, conv: clicks ? (refs / clicks) * 100 : 0 };
+        const mine = commissions.filter((c) => c.ambassador_id === a.id);
+        const revenue = mine.reduce((t, c) => t + Number(c.plan_amount), 0);
+        const pendingOwed = mine
+          .filter((c) => c.status !== "paid")
+          .reduce((t, c) => t + Number(c.amount), 0);
+        return {
+          ...a,
+          refs,
+          clicks,
+          earned,
+          revenue,
+          pendingOwed,
+          paidSubs: mine.length,
+          conv: clicks ? (refs / clicks) * 100 : 0,
+        };
       })
       .sort((x, y) => y.refs - x.refs || y.clicks - x.clicks);
   }, [data.ambassadors, data.referrals, data.clicks, commissions]);
@@ -600,7 +614,10 @@ function AmbassadorsTab({
                 <td className="px-4 py-3">{a.clicks}</td>
                 <td className="px-4 py-3">{a.refs}</td>
                 <td className="px-4 py-3">{a.conv.toFixed(1)}%</td>
+                <td className="px-4 py-3">{a.paidSubs}</td>
+                <td className="px-4 py-3">KES {a.revenue.toLocaleString()}</td>
                 <td className="px-4 py-3">KES {a.earned.toLocaleString()}</td>
+                <td className="px-4 py-3">KES {a.pendingOwed.toLocaleString()}</td>
                 <td className="px-4 py-3">{a.status}</td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-2">
