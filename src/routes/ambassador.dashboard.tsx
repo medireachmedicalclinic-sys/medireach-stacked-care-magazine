@@ -199,11 +199,14 @@ function Portal({ data }: { data: PortalData }) {
           <section className="mt-8">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <Stat label="Total link clicks" value={clicks.length} />
-              <Stat label="Visitors referred" value={clicks.length} />
-              <Stat label="Registered subscribers" value={referrals.length} />
+              <Stat label="Successful referrals" value={referrals.length} />
+              <Stat label="Paid subscriptions generated" value={commissions.length} />
               <Stat label="Active subscriptions" value={data.activeSubscribers ?? 0} />
+              <Stat label="Revenue generated" value={`KES ${revenue.toLocaleString()}`} />
               <Stat label="Conversion rate" value={`${conversion.toFixed(1)}%`} />
-              <Stat label="Lifetime earnings" value={`KES ${wallet.total.toLocaleString()}`} />
+              <Stat label="Commission earned" value={`KES ${wallet.total.toLocaleString()}`} />
+              <Stat label="Commission pending" value={`KES ${wallet.pendingAll.toLocaleString()}`} />
+              <Stat label="Commission paid" value={`KES ${wallet.paid.toLocaleString()}`} />
             </div>
 
             <h2 className="display mt-10 text-2xl">Monthly performance</h2>
@@ -216,8 +219,23 @@ function Portal({ data }: { data: PortalData }) {
               ])}
               empty="No activity recorded yet — share your link to get started."
             />
+
+            <h2 className="display mt-10 text-2xl">Recent referred subscribers</h2>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Subscriber identities stay private — you see conversion activity only.
+            </p>
+            <Table
+              head={["Joined", "Reference", "Converted to paid"]}
+              rows={referrals.slice(0, 15).map((r) => [
+                String(r.created_at).slice(0, 10),
+                `#${String(r.id).slice(0, 8)}`,
+                commissions.some((c) => c.subscriber_id === r.user_id) ? "Yes" : "Not yet",
+              ])}
+              empty="No referred readers yet."
+            />
           </section>
         ) : null}
+
 
         {tab === "wallet" ? (
           <section className="mt-8">
