@@ -592,7 +592,19 @@ function AmbassadorsTab({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-rule">
-              {["Ambassador", "Code", "Clicks", "Subscribers", "Conv.", "Earned", "Status", ""].map(
+              {[
+                "Ambassador",
+                "Code",
+                "Clicks",
+                "Subscribers",
+                "Conv.",
+                "Paid subs",
+                "Revenue",
+                "Earned",
+                "Pending",
+                "Status",
+                "",
+              ].map(
                 (h) => (
                   <th key={h} className="kicker px-4 py-3 text-left">
                     {h}
