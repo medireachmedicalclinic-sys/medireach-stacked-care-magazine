@@ -123,8 +123,12 @@ export const getAmbassadorPortal = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!ambassador) return { ambassador: null as null };
+    // Only recruited (claimed) ambassadors in good standing may open the portal.
+    if (ambassador.status === "suspended") {
+      throw new Error("This ambassador account is disabled. Contact MediReach Digital Health.");
+    }
 
-    const [clicks, referrals, commissions, subs] = await Promise.all([
+    const [clicks, referrals, commissions] = await Promise.all([
       context.supabase
         .from("referral_clicks")
         .select("created_at")
@@ -138,22 +142,31 @@ export const getAmbassadorPortal = createServerFn({ method: "POST" })
         .select("*")
         .eq("ambassador_id", ambassador.id)
         .order("created_at", { ascending: false }),
-      context.supabase.from("subscriptions").select("user_id, status, category"),
     ]);
 
-    const referralIds = new Set((referrals.data ?? []).map((r) => r.user_id));
-    const activeSubs = (subs.data ?? []).filter(
-      (s) => s.status === "active" && referralIds.has(s.user_id),
-    );
+    // Subscription rows of referred readers are not visible under the ambassador's own
+    // RLS scope, so count conversions server-side — status only, never subscriber details.
+    const referralIds = (referrals.data ?? []).map((r) => r.user_id);
+    let activeSubscribers = 0;
+    if (referralIds.length) {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { count } = await supabaseAdmin
+        .from("subscriptions")
+        .select("user_id", { count: "exact", head: true })
+        .eq("status", "active")
+        .in("user_id", referralIds);
+      activeSubscribers = count ?? 0;
+    }
 
     return {
       ambassador,
       clicks: clicks.data ?? [],
       referrals: referrals.data ?? [],
       commissions: commissions.data ?? [],
-      activeSubscribers: activeSubs.length,
+      activeSubscribers,
     };
   });
+
 
 /** Attaches the signed-in subscriber to the ambassador whose link they used. */
 export const attachReferral = createServerFn({ method: "POST" })
