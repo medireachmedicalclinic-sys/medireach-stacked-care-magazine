@@ -2,6 +2,12 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { applyPublicServerEnvDefaults } from "./lib/server-env";
+
+// Hosts outside Lovable (Vercel, etc.) don't inject the generated .env values;
+// seed the publishable ones before any request handling reads process.env.
+applyPublicServerEnvDefaults();
+
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
