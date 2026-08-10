@@ -20,6 +20,7 @@ import { Route as StackedCareAccountRouteImport } from './routes/stacked-care.ac
 import { Route as StackedCareAdminRouteImport } from './routes/stacked-care.admin'
 import { Route as StackedCareSubscribeRouteImport } from './routes/stacked-care.subscribe'
 import { Route as StackedCareVerifyPaymentRouteImport } from './routes/stacked-care.verify-payment'
+import { Route as StackedCareEditionsIndexRouteImport } from './routes/stacked-care.editions.index'
 import { Route as StackedCareEditionsEditionSlugRouteImport } from './routes/stacked-care.editions.$edition.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -78,6 +79,12 @@ const StackedCareVerifyPaymentRoute =
     path: '/stacked-care/verify-payment',
     getParentRoute: () => rootRouteImport,
   } as any)
+const StackedCareEditionsIndexRoute =
+  StackedCareEditionsIndexRouteImport.update({
+    id: '/stacked-care/editions/',
+    path: '/stacked-care/editions/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const StackedCareEditionsEditionSlugRoute =
   StackedCareEditionsEditionSlugRouteImport.update({
     id: '/stacked-care/editions/$edition/$slug',
@@ -97,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/stacked-care/subscribe': typeof StackedCareSubscribeRoute
   '/stacked-care/verify-payment': typeof StackedCareVerifyPaymentRoute
   '/stacked-care/': typeof StackedCareIndexRoute
+  '/stacked-care/editions/': typeof StackedCareEditionsIndexRoute
   '/stacked-care/editions/$edition/$slug': typeof StackedCareEditionsEditionSlugRoute
 }
 export interface FileRoutesByTo {
@@ -111,6 +119,7 @@ export interface FileRoutesByTo {
   '/stacked-care/subscribe': typeof StackedCareSubscribeRoute
   '/stacked-care/verify-payment': typeof StackedCareVerifyPaymentRoute
   '/stacked-care': typeof StackedCareIndexRoute
+  '/stacked-care/editions': typeof StackedCareEditionsIndexRoute
   '/stacked-care/editions/$edition/$slug': typeof StackedCareEditionsEditionSlugRoute
 }
 export interface FileRoutesById {
@@ -126,6 +135,7 @@ export interface FileRoutesById {
   '/stacked-care/subscribe': typeof StackedCareSubscribeRoute
   '/stacked-care/verify-payment': typeof StackedCareVerifyPaymentRoute
   '/stacked-care/': typeof StackedCareIndexRoute
+  '/stacked-care/editions/': typeof StackedCareEditionsIndexRoute
   '/stacked-care/editions/$edition/$slug': typeof StackedCareEditionsEditionSlugRoute
 }
 export interface FileRouteTypes {
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/stacked-care/subscribe'
     | '/stacked-care/verify-payment'
     | '/stacked-care/'
+    | '/stacked-care/editions/'
     | '/stacked-care/editions/$edition/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/stacked-care/subscribe'
     | '/stacked-care/verify-payment'
     | '/stacked-care'
+    | '/stacked-care/editions'
     | '/stacked-care/editions/$edition/$slug'
   id:
     | '__root__'
@@ -170,6 +182,7 @@ export interface FileRouteTypes {
     | '/stacked-care/subscribe'
     | '/stacked-care/verify-payment'
     | '/stacked-care/'
+    | '/stacked-care/editions/'
     | '/stacked-care/editions/$edition/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -185,6 +198,7 @@ export interface RootRouteChildren {
   StackedCareSubscribeRoute: typeof StackedCareSubscribeRoute
   StackedCareVerifyPaymentRoute: typeof StackedCareVerifyPaymentRoute
   StackedCareIndexRoute: typeof StackedCareIndexRoute
+  StackedCareEditionsIndexRoute: typeof StackedCareEditionsIndexRoute
   StackedCareEditionsEditionSlugRoute: typeof StackedCareEditionsEditionSlugRoute
 }
 
@@ -267,6 +281,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StackedCareVerifyPaymentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stacked-care/editions/': {
+      id: '/stacked-care/editions/'
+      path: '/stacked-care/editions'
+      fullPath: '/stacked-care/editions/'
+      preLoaderRoute: typeof StackedCareEditionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stacked-care/editions/$edition/$slug': {
       id: '/stacked-care/editions/$edition/$slug'
       path: '/stacked-care/editions/$edition/$slug'
@@ -289,6 +310,7 @@ const rootRouteChildren: RootRouteChildren = {
   StackedCareSubscribeRoute: StackedCareSubscribeRoute,
   StackedCareVerifyPaymentRoute: StackedCareVerifyPaymentRoute,
   StackedCareIndexRoute: StackedCareIndexRoute,
+  StackedCareEditionsIndexRoute: StackedCareEditionsIndexRoute,
   StackedCareEditionsEditionSlugRoute: StackedCareEditionsEditionSlugRoute,
 }
 export const routeTree = rootRouteImport
