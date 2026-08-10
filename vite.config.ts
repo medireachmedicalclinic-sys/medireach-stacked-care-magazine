@@ -34,13 +34,19 @@ const publicEnvDefine = {
   ),
 };
 
+// Vercel builds must emit the Build Output API bundle (.vercel/output), otherwise
+// Vercel finds no static output or function to serve and every URL returns
+// "404: NOT_FOUND". Locally / on other hosts we keep the plain node server.
+const nitroPreset =
+  process.env["NITRO_PRESET"] || (process.env["VERCEL"] ? "vercel" : "node-server");
+
 export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
 
   nitro: {
-    preset: "node-server",
+    preset: nitroPreset,
   },
 
   vite: {
