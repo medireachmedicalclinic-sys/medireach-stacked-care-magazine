@@ -1,29 +1,27 @@
-import { createStart } from "@tanstack/react-start";
+import { createMiddleware, createStart } from "@tanstack/react-start";
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
-const errorMiddleware = async ({ next }: { next: () => Promise<Response> }) => {
-  try {
-    return await next();
-  } catch (error) {
-    if (
-      error != null &&
-      typeof error === "object" &&
-      "statusCode" in error
-    ) {
-      throw error;
+const errorMiddleware = createMiddleware({ type: "request" }).server(
+  async ({ next }) => {
+    try {
+      return await next();
+    } catch (error) {
+      if (error != null && typeof error === "object" && "statusCode" in error) {
+        throw error;
+      }
+
+      console.error(error);
+
+      return {
+        response: new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      } as never;
     }
-
-    console.error(error);
-
-    return new Response(renderErrorPage(), {
-      status: 500,
-      headers: {
-        "content-type": "text/html; charset=utf-8",
-      },
-    });
-  }
-};
+  },
+);
 
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
